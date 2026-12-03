@@ -100,6 +100,13 @@ def split_by_configuration(data, features, random_state=42):
 
 def train_and_evaluate(data, splits, params, num_rounds=750, patience=30):
     """Train an AFT model and return its validation predictions."""
+    if num_rounds <= 0 or patience <= 0:
+        raise ValueError("num_rounds and patience must be positive")
+
+    for name in ("train", "validation"):
+        if name not in splits or splits[name].empty:
+            raise ValueError(f"Missing or empty {name} split")
+
     matrices = {}
     for name in ("train", "validation"):
         X = splits[name]
